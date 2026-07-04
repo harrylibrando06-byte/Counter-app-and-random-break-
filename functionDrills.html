@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Function drills</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+      }
+
+      :root {
+        --bg: #0d0d0d;
+        --card-bg: #1a1a1a;
+        --card-border: #2a2a2a;
+        --text: #e0e0e0;
+        --text-muted: #888888;
+        --btn-bg: #333333;
+        --btn-hover: #444444;
+        --accent: #c06ef0;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Oxygen,
+          Ubuntu,
+          Cantarell,
+          "Open Sans",
+          "Helvetica Neue",
+          sans-serif;
+        text-align: center;
+        background-color: var(--bg);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 5px;
+        color: var(--text);
+        max-width: 380px;
+        width: 100%;
+        font-weight: 600;
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        margin: 1rem;
+      }
+
+      .header {
+        background: var(--card-border);
+        padding: 1rem;
+        border-radius: 6px;
+      }
+
+      button {
+        background-color: var(--btn-bg);
+        color: var(--text);
+        padding: 0.67rem;
+        margin: 20px;
+        border: 1px solid var(--card-border);
+        transition: 150ms ease;
+        border-radius: 7px;
+      }
+
+      button:hover {
+        background-color: var(--btn-hover);
+        color: var(--text-muted);
+      }
+
+      #break {
+        padding-top: 0.3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1 id="increment">0</h1>
+        <button onclick="increase()">Increase</button>
+        <button onclick="decrease()">decrase</button>
+        <button onclick="reset()">Reset</button>
+      </div>
+      <div class="card">
+        <div class="header">
+          <p>Suggest a Break</p>
+        </div>
+        <button onclick="randomBreak()">Random Break</button>
+        <p id="break">....</p>
+      </div>
+    </div>
+
+    <script>
+      const breaK = document.getElementById("break");
+
+      function randomBreak() {
+        let breakSuggest = Math.floor(Math.random() * 5 + 1);
+        let strBreak;
+
+        switch (breakSuggest) {
+          case 1:
+            strBreak = "Do 5 pull ups";
+            break;
+          case 2:
+            strBreak = "Drink water";
+            break;
+          case 3:
+            strBreak = "Do 10 push ups";
+            break;
+          case 4:
+            strBreak = "Play with cats";
+            break;
+          case 5:
+            strBreak = "Talk to someone";
+            break;
+        }
+        breaK.textContent = strBreak;
+      }
+
+      const increment = document.getElementById("increment");
+      let zero = 0;
+
+      function increase() {
+        ++zero;
+        return (increment.textContent = zero);
+      }
+      function decrease() {
+        if (zero === 0) {
+          return;
+        }
+        zero--;
+        return (increment.textContent = zero);
+      }
+      function reset() {
+        zero = 0;
+        increment.textContent = zero;
+      }
+    </script>
+  </body>
+</html>
